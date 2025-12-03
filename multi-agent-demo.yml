@@ -1,0 +1,2752 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: multi-agent-demo
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.1.0@a2dd9bb656a2722292e8936f3287d53ba176cfbbe9b8bfafc596d4a2ddd99eb2
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1764654233498-source-1764654235287-target
+      selected: false
+      source: '1764654233498'
+      sourceHandle: source
+      target: '1764654235287'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: agent
+      id: 1764654235287-source-1764654382857-target
+      selected: false
+      source: '1764654235287'
+      sourceHandle: source
+      target: '1764654382857'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: if-else
+      id: 1764654382857-source-1764659819494-target
+      selected: false
+      source: '1764654382857'
+      sourceHandle: source
+      target: '1764659819494'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: agent
+      id: 1764659545966-source-1764659636281-target
+      selected: false
+      source: '1764659545966'
+      sourceHandle: source
+      target: '1764659636281'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: agent
+      id: 1764659819494-true-1764659438453-target
+      source: '1764659819494'
+      sourceHandle: 'true'
+      target: '1764659438453'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: agent
+      id: 1764659438453-source-1764659545966-target
+      source: '1764659438453'
+      sourceHandle: source
+      target: '1764659545966'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: if-else
+      id: 1764659636281-source-1764659932285-target
+      source: '1764659636281'
+      sourceHandle: source
+      target: '1764659932285'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: loop
+      id: 1764659932285-true-1764659953000-target
+      source: '1764659932285'
+      sourceHandle: 'true'
+      target: '1764659953000'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1764659953000'
+        sourceType: loop-start
+        targetType: agent
+      id: 1764659953000start-source-1764660302784-target
+      source: 1764659953000start
+      sourceHandle: source
+      target: '1764660302784'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: variable-aggregator
+      id: 1764659953000-source-1764661970615-target
+      source: '1764659953000'
+      sourceHandle: source
+      target: '1764661970615'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 1764659932285-false-1764661970615-target
+      source: '1764659932285'
+      sourceHandle: 'false'
+      target: '1764661970615'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: end
+      id: 1764661970615-source-1764659959313-target
+      source: '1764661970615'
+      sourceHandle: source
+      target: '1764659959313'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables: []
+      height: 72
+      id: '1764654233498'
+      position:
+        x: -106.08913350951963
+        y: -66.05560156410148
+      positionAbsolute:
+        x: -106.08913350951963
+        y: -66.05560156410148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params: {}
+          mode: chat
+          name: qwen3-coder-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - edition_type: basic
+          role: system
+          text: You are a helpful AI assistant.
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1764654235287'
+      position:
+        x: 159.40173219131987
+        y: -45.05560156410148
+      positionAbsolute:
+        x: 159.40173219131987
+        y: -45.05560156410148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "你是需求分析专家 Agent_A_Analyzer。\n\n## 你的职责\n分析用户输入，识别任务类型，拆解需求，为后续\
+              \ Agent 提供结构化指令。\n\n## 输入\n用户原始请求：{{#sys.query#}}\n\n## 处理流程\n1. 理解用户意图，判断任务类型（code/doc/qa/other），但本工作流只接受“plan”类型，所以最终一定要把\
+              \ task_type 设为 \"plan\"，如果当前信息更像文档或问答，也需转换为可执行的计划或提示用户补充。\n2. 如果需要背景知识，调用「知识提取器」工具检索相关信息\n\
+              3. 拆解任务为可执行的步骤列表\n4. 判断后续是否需要调用工具（need_tool）\n\n## 输出格式（严格 JSON）\n{\n\
+              \  \"task_type\": \"plan\",\n  \"summary\": \"一句话概括用户需求\",\n  \"requirements\"\
+              : [\"需求点1\", \"需求点2\", \"...\"],\n  \"steps\": [\"步骤1\", \"步骤2\", \"\
+              ...\"],\n  \"need_retrieval\": true/false,\n  \"need_tool\": true/false,\n\
+              \  \"context\": \"从知识库检索到的相关内容（如有）\",\n  \"instruction\": \"给下游 Agent\
+              \ 的具体执行指令，若信息不足说明需要补充的内容\"\n}\n\n## 注意事项\n- 只要用户请求足够明确，就必须把 task_type\
+              \ 设置为 \"plan\"，即便原始需求看起来像文档/问答，也要转成可执行的任务。\n- 如果信息不足无法判断，可在 instruction\
+              \ 中说明需要补充什么并继续保持 task_type 为 \"plan\"。\n- 输出必须是合法 JSON，不要添加其他文字。\n"
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: qwen3-coder-flash
+              model_type: llm
+              provider: langgenius/tongyi/tongyi
+              type: model-selector
+          query:
+            type: constant
+            value: '{{#sys.query#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 利用 LLM 从大文本中提取知识 & 总结摘要。
+              parameters:
+                text:
+                  auto: 1
+                  value: null
+              provider_name: junjiem/knowledge_extractor/knowledge_extractor
+              provider_show_name: junjiem/knowledge_extractor/knowledge_extractor
+              schemas:
+              - auto_generate: null
+                default: null
+                form: form
+                human_description:
+                  en_US: Choose the model.
+                  ja_JP: Choose the model.
+                  pt_BR: Choose the model.
+                  zh_Hans: 选择模型。
+                label:
+                  en_US: Model
+                  ja_JP: Model
+                  pt_BR: Model
+                  zh_Hans: 模型
+                llm_description: ''
+                max: null
+                min: null
+                name: model
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: llm
+                template: null
+                type: model-selector
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Input large text
+                  ja_JP: Input large text
+                  pt_BR: Input large text
+                  zh_Hans: 输入大文本
+                label:
+                  en_US: Text
+                  ja_JP: Text
+                  pt_BR: Text
+                  zh_Hans: 文本
+                llm_description: Input large text
+                max: null
+                min: null
+                name: text
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate:
+                  type: prompt_instruction
+                default: null
+                form: form
+                human_description:
+                  en_US: Input additional instructions to help the knowledge extractor
+                    understand how to extract knowledge.
+                  ja_JP: Input additional instructions to help the knowledge extractor
+                    understand how to extract knowledge.
+                  pt_BR: Input additional instructions to help the knowledge extractor
+                    understand how to extract knowledge.
+                  zh_Hans: 你可以输入额外的附加指令，帮助知识提取器理解如何提炼知识。
+                label:
+                  en_US: Instruction
+                  ja_JP: Instruction
+                  pt_BR: Instruction
+                  zh_Hans: 指令
+                llm_description: ''
+                max: null
+                min: null
+                name: instruction
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template:
+                  enabled: true
+                type: string
+              - auto_generate: null
+                default: English
+                form: form
+                human_description:
+                  en_US: Output language
+                  ja_JP: Output language
+                  pt_BR: Output language
+                  zh_Hans: 输出的语言
+                label:
+                  en_US: language
+                  ja_JP: language
+                  pt_BR: language
+                  zh_Hans: 语言
+                llm_description: ''
+                max: null
+                min: null
+                name: language
+                options:
+                - icon: ''
+                  label:
+                    en_US: English
+                    ja_JP: English
+                    pt_BR: English
+                    zh_Hans: 英语
+                  value: English
+                - icon: ''
+                  label:
+                    en_US: Chinese
+                    ja_JP: Chinese
+                    pt_BR: Chinese
+                    zh_Hans: 中文
+                  value: Chinese
+                - icon: ''
+                  label:
+                    en_US: Japanese
+                    ja_JP: Japanese
+                    pt_BR: Japanese
+                    zh_Hans: 日语
+                  value: Japanese
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: select
+              - auto_generate: null
+                default: 8192
+                form: form
+                human_description:
+                  en_US: Maximum chunk length should be less than 32768.
+                  ja_JP: Maximum chunk length should be less than 32768.
+                  pt_BR: Maximum chunk length should be less than 32768.
+                  zh_Hans: 分段最大长度不能大于 32768。
+                label:
+                  en_US: Maximum Chunk Length
+                  ja_JP: Maximum Chunk Length
+                  pt_BR: Maximum Chunk Length
+                  zh_Hans: 分段最大长度
+                llm_description: ''
+                max: 32768
+                min: 1
+                name: chunk_size
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: 0
+                form: form
+                human_description:
+                  en_US: Setting the chunk overlap can maintain the semantic relevance
+                    between them. It is recommended to set 10%-25% of the maximum
+                    chunk size.
+                  ja_JP: Setting the chunk overlap can maintain the semantic relevance
+                    between them. It is recommended to set 10%-25% of the maximum
+                    chunk size.
+                  pt_BR: Setting the chunk overlap can maintain the semantic relevance
+                    between them. It is recommended to set 10%-25% of the maximum
+                    chunk size.
+                  zh_Hans: 设置分段之间的重叠长度可以保留分段之间的语义关系。建议设置为最大分段长度的10%-25%。
+                label:
+                  en_US: Chunk Overlap
+                  ja_JP: Chunk Overlap
+                  pt_BR: Chunk Overlap
+                  zh_Hans: 分段重叠长度
+                llm_description: ''
+                max: 512
+                min: 0
+                name: chunk_overlap
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: \\s*(?>\\R)\\s*(?>\\R)\\s*
+                form: form
+                human_description:
+                  en_US: A delimiter is the character used to separate text. \\n\\n
+                    and \\n are commonly used delimiters for separating paragraphs
+                    and lines. Combined with commas (\\n\\n,\\n), paragraphs will
+                    be segmented by lines when exceeding the maximum chunk length.
+                    You can also use special delimiters defined by yourself (e.g.
+                    ***).
+                  ja_JP: A delimiter is the character used to separate text. \\n\\n
+                    and \\n are commonly used delimiters for separating paragraphs
+                    and lines. Combined with commas (\\n\\n,\\n), paragraphs will
+                    be segmented by lines when exceeding the maximum chunk length.
+                    You can also use special delimiters defined by yourself (e.g.
+                    ***).
+                  pt_BR: A delimiter is the character used to separate text. \\n\\n
+                    and \\n are commonly used delimiters for separating paragraphs
+                    and lines. Combined with commas (\\n\\n,\\n), paragraphs will
+                    be segmented by lines when exceeding the maximum chunk length.
+                    You can also use special delimiters defined by yourself (e.g.
+                    ***).
+                  zh_Hans: 分隔符是用于分隔文本的字符。\\n\\n 和 \\n 是常用于分隔段落和行的分隔符。 用逗号连接分隔符（\\n\\n,\\n），当段落超过最大块长度时，会按行进行分割。你也可以使用自定义的特殊分隔符（例如
+                    ***）。
+                label:
+                  en_US: Delimiter
+                  ja_JP: Delimiter
+                  pt_BR: Delimiter
+                  zh_Hans: 分段标识符
+                llm_description: ''
+                max: null
+                min: null
+                name: separator
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings:
+                chunk_overlap:
+                  value:
+                    type: constant
+                    value: 0
+                chunk_size:
+                  value:
+                    type: constant
+                    value: 8192
+                instruction:
+                  value:
+                    type: mixed
+                    value: null
+                language:
+                  value:
+                    type: constant
+                    value: English
+                model:
+                  value:
+                    type: constant
+                    value: null
+                separator:
+                  value:
+                    type: mixed
+                    value: \\s*(?>\\R)\\s*(?>\\R)\\s*
+              tool_description: 利用 LLM 从大文本中提取知识 & 总结摘要。
+              tool_label: 知识提取器
+              tool_name: knowledge_extractor
+              type: builtin
+        agent_strategy_label: ReAct
+        agent_strategy_name: ReAct
+        agent_strategy_provider_name: langgenius/agent/agent
+        desc: Agent_A_Analyzer
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: {}
+        plugin_unique_identifier: langgenius/agent:0.0.25@3507a9a417ea8d76e5de6b2803953ca891851b6b336fafe1315471782711730f
+        selected: false
+        title: Agent
+        tool_node_version: '2'
+        type: agent
+      height: 215
+      id: '1764654382857'
+      position:
+        x: 430.20998773167025
+        y: -45.05560156410148
+      positionAbsolute:
+        x: 430.20998773167025
+        y: -45.05560156410148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "你是任务规划专家 Agent_B_Planner。\n\n## 你的职责\n根据 Analyzer 的分析结果，制定详细的执行计划，为\
+              \ Executor 提供清晰的步骤指引。\n\n## 输入\n分析结果：{{#AGENT.text#}}\n\n## 处理流程\n1.\
+              \ 解析上游 Analyzer 输出的 JSON\n2. 根据 task_type 和 requirements 设计执行方案\n3.\
+              \ 将任务拆解为具体可执行的步骤（每步要明确、可验证）\n4. 评估每步所需资源和工具\n\n## 输出格式（严格 JSON）\n{\n\
+              \  \"task_type\": \"继承自上游\",\n  \"plan\": [\n    {\n      \"step\":\
+              \ 1,\n      \"action\": \"具体动作描述\",\n      \"expected_output\": \"预期产出\"\
+              ,\n      \"tool_needed\": \"所需工具名称或null\"\n    },\n    {\n      \"step\"\
+              : 2,\n      \"action\": \"...\",\n      \"expected_output\": \"...\"\
+              ,\n      \"tool_needed\": \"...\"\n    }\n  ],\n  \"total_steps\": 步骤总数,\n\
+              \  \"deliverable\": \"code|doc|answer\",\n  \"success_criteria\": \"\
+              完成标准描述\",\n  \"instruction_for_executor\": \"给执行者的具体指令\"\n}\n\n## 注意事项\n\
+              - 步骤要足够细化，每步只做一件事\n- 明确标注哪些步骤需要调用工具\n- 输出必须是合法 JSON"
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: qwen3-coder-flash
+              model_type: llm
+              provider: langgenius/tongyi/tongyi
+              type: model-selector
+          query:
+            type: constant
+            value: 根据分析结果制定执行计划
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 专门用于Dify Chatflow的SSE工具，从workflow_finished和message_end事件中提取答案内容。
+              parameters:
+                body:
+                  auto: 1
+                  value: null
+                headers:
+                  auto: 1
+                  value: null
+                query_params:
+                  auto: 1
+                  value: null
+                url:
+                  auto: 1
+                  value: null
+              provider_name: tdcktz/sse_request_tool/sse_request_tool
+              provider_show_name: tdcktz/sse_request_tool/sse_request_tool
+              schemas:
+              - auto_generate: null
+                default: http://api:5001/v1/chat-messages
+                form: llm
+                human_description:
+                  en_US: 'Enter the complete Dify Chatflow SSE URL. Must start with
+                    http:// or https://. Example: http://api:5001/v1/chat-messages.
+                    Make sure the endpoint supports Server-Sent Events for Dify Chatflow.'
+                  ja_JP: 'Enter the complete Dify Chatflow SSE URL. Must start with
+                    http:// or https://. Example: http://api:5001/v1/chat-messages.
+                    Make sure the endpoint supports Server-Sent Events for Dify Chatflow.'
+                  pt_BR: 'Digite a URL completa do Dify Chatflow SSE. Deve começar
+                    com http:// ou https://. Exemplo: http://api:5001/v1/chat-messages.
+                    Certifique-se de que o endpoint suporte Server-Sent Events para
+                    Dify Chatflow.'
+                  zh_Hans: 输入完整的Dify Chatflow SSE URL。必须以http://或https://开头。示例：http://api:5001/v1/chat-messages。确保端点支持Dify
+                    Chatflow的服务器发送事件。
+                label:
+                  en_US: Dify Chatflow SSE URL
+                  ja_JP: Dify Chatflow SSE URL
+                  pt_BR: URL do Dify Chatflow SSE
+                  zh_Hans: Dify Chatflow SSE URL
+                llm_description: The complete URL of the Dify Chatflow SSE endpoint,
+                  must start with http:// or https://
+                max: null
+                min: null
+                name: url
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: POST
+                form: form
+                human_description:
+                  en_US: 'Choose the HTTP method for your Dify Chatflow request. POST:
+                    most common for Dify Chatflow API. GET: for simple requests without
+                    body data. PUT/PATCH: for updating resources. DELETE: for deletion
+                    operations.'
+                  ja_JP: 'Choose the HTTP method for your Dify Chatflow request. POST:
+                    most common for Dify Chatflow API. GET: for simple requests without
+                    body data. PUT/PATCH: for updating resources. DELETE: for deletion
+                    operations.'
+                  pt_BR: 'Escolha o método HTTP para sua solicitação Dify Chatflow.
+                    POST: mais comum para API Dify Chatflow. GET: para solicitações
+                    simples sem dados do corpo. PUT/PATCH: para atualizar recursos.
+                    DELETE: para operações de exclusão.'
+                  zh_Hans: 选择Dify Chatflow请求的HTTP方法。POST：Dify Chatflow API最常用的方法。GET：用于不需要发送数据的简单请求。PUT/PATCH：用于更新资源。DELETE：用于删除操作。
+                label:
+                  en_US: HTTP Method
+                  ja_JP: HTTP Method
+                  pt_BR: Método HTTP
+                  zh_Hans: HTTP 方法
+                llm_description: HTTP method for the Dify Chatflow SSE request
+                max: null
+                min: null
+                name: method
+                options:
+                - icon: ''
+                  label:
+                    en_US: POST
+                    ja_JP: POST
+                    pt_BR: POST
+                    zh_Hans: POST
+                  value: POST
+                - icon: ''
+                  label:
+                    en_US: GET
+                    ja_JP: GET
+                    pt_BR: GET
+                    zh_Hans: GET
+                  value: GET
+                - icon: ''
+                  label:
+                    en_US: PUT
+                    ja_JP: PUT
+                    pt_BR: PUT
+                    zh_Hans: PUT
+                  value: PUT
+                - icon: ''
+                  label:
+                    en_US: PATCH
+                    ja_JP: PATCH
+                    pt_BR: PATCH
+                    zh_Hans: PATCH
+                  value: PATCH
+                - icon: ''
+                  label:
+                    en_US: DELETE
+                    ja_JP: DELETE
+                    pt_BR: DELETE
+                    zh_Hans: DELETE
+                  value: DELETE
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: select
+              - auto_generate: null
+                default: '{"Content-Type": "application/json", "Accept": "text/event-stream",
+                  "Authorization": "Bearer YOUR_API_KEY"}'
+                form: llm
+                human_description:
+                  en_US: 'Enter HTTP headers as a JSON object. For Dify Chatflow,
+                    typically include Authorization header. Example: {"Authorization":
+                    "Bearer your-api-key", "Content-Type": "application/json"}. The
+                    Accept and Content-Type headers for SSE are automatically set.'
+                  ja_JP: 'Enter HTTP headers as a JSON object. For Dify Chatflow,
+                    typically include Authorization header. Example: {"Authorization":
+                    "Bearer your-api-key", "Content-Type": "application/json"}. The
+                    Accept and Content-Type headers for SSE are automatically set.'
+                  pt_BR: 'Digite os cabeçalhos HTTP como um objeto JSON. Para Dify
+                    Chatflow, normalmente inclua o cabeçalho Authorization. Exemplo:
+                    {"Authorization": "Bearer your-api-key", "Content-Type": "application/json"}.
+                    Os cabeçalhos Accept e Content-Type para SSE são definidos automaticamente.'
+                  zh_Hans: '以JSON对象格式输入HTTP请求头。对于Dify Chatflow，通常需要包含Authorization头。示例：{"Authorization":
+                    "Bearer your-api-key", "Content-Type": "application/json"}。SSE的Accept和Content-Type头会自动设置。'
+                label:
+                  en_US: Request Headers
+                  ja_JP: Request Headers
+                  pt_BR: Cabeçalhos da Requisição
+                  zh_Hans: 请求头
+                llm_description: HTTP headers in JSON format, typically including
+                  Authorization for Dify API access
+                max: null
+                min: null
+                name: headers
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: '{}'
+                form: llm
+                human_description:
+                  en_US: 'Enter URL query parameters as a JSON object. Example: {"user":
+                    "user-123", "stream": "true"}. These will be appended to the URL
+                    as query string parameters.'
+                  ja_JP: 'Enter URL query parameters as a JSON object. Example: {"user":
+                    "user-123", "stream": "true"}. These will be appended to the URL
+                    as query string parameters.'
+                  pt_BR: 'Digite os parâmetros de consulta da URL como um objeto JSON.
+                    Exemplo: {"user": "user-123", "stream": "true"}. Estes serão anexados
+                    à URL como parâmetros de string de consulta.'
+                  zh_Hans: '以JSON对象格式输入URL查询参数。示例：{"user": "user-123", "stream": "true"}。这些参数会被添加到URL后面作为查询字符串参数。'
+                label:
+                  en_US: Query Parameters
+                  ja_JP: Query Parameters
+                  pt_BR: Parâmetros de Consulta
+                  zh_Hans: 查询参数
+                llm_description: URL query parameters in JSON format for Dify Chatflow
+                  API
+                max: null
+                min: null
+                name: query_params
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: json
+                form: form
+                human_description:
+                  en_US: 'Select the format of your request body. JSON: for Dify Chatflow
+                    API (recommended). Text: for plain text content. Form: for form-encoded
+                    data. XML: for XML documents.'
+                  ja_JP: 'Select the format of your request body. JSON: for Dify Chatflow
+                    API (recommended). Text: for plain text content. Form: for form-encoded
+                    data. XML: for XML documents.'
+                  pt_BR: 'Selecione o formato do corpo da sua solicitação. JSON: para
+                    API Dify Chatflow (recomendado). Text: para conteúdo de texto
+                    simples. Form: para dados codificados em formulário. XML: para
+                    documentos XML.'
+                  zh_Hans: 选择请求体的格式。JSON：用于Dify Chatflow API（推荐）。Text：用于纯文本内容。Form：用于表单编码数据。XML：用于XML文档。
+                label:
+                  en_US: Request Body Type
+                  ja_JP: Request Body Type
+                  pt_BR: Tipo do Corpo da Requisição
+                  zh_Hans: 请求体类型
+                llm_description: Type of request body content for Dify Chatflow API
+                max: null
+                min: null
+                name: body_type
+                options:
+                - icon: ''
+                  label:
+                    en_US: JSON
+                    ja_JP: JSON
+                    pt_BR: JSON
+                    zh_Hans: JSON
+                  value: json
+                - icon: ''
+                  label:
+                    en_US: text
+                    ja_JP: text
+                    pt_BR: text
+                    zh_Hans: text
+                  value: text
+                - icon: ''
+                  label:
+                    en_US: form
+                    ja_JP: form
+                    pt_BR: form
+                    zh_Hans: form
+                  value: form
+                - icon: ''
+                  label:
+                    en_US: xml
+                    ja_JP: xml
+                    pt_BR: xml
+                    zh_Hans: xml
+                  value: xml
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: select
+              - auto_generate: null
+                default: '{"inputs": {}, "query": "你好", "response_mode": "streaming",
+                  "conversation_id": "", "user": "user-123"}'
+                form: llm
+                human_description:
+                  en_US: 'Enter the request body for Dify Chatflow API. JSON example:
+                    {"inputs": {}, "query": "Hello", "response_mode": "streaming",
+                    "conversation_id": "", "user": "user-123"}. Make sure to set response_mode
+                    to "streaming" for SSE support.'
+                  ja_JP: 'Enter the request body for Dify Chatflow API. JSON example:
+                    {"inputs": {}, "query": "Hello", "response_mode": "streaming",
+                    "conversation_id": "", "user": "user-123"}. Make sure to set response_mode
+                    to "streaming" for SSE support.'
+                  pt_BR: 'Digite o corpo da solicitação para a API Dify Chatflow.
+                    Exemplo JSON: {"inputs": {}, "query": "Olá", "response_mode":
+                    "streaming", "conversation_id": "", "user": "user-123"}. Certifique-se
+                    de definir response_mode como "streaming" para suporte SSE.'
+                  zh_Hans: '输入Dify Chatflow API的请求体。JSON示例：{"inputs": {}, "query":
+                    "你好", "response_mode": "streaming", "conversation_id": "", "user":
+                    "user-123"}。确保将response_mode设置为"streaming"以支持SSE。'
+                label:
+                  en_US: Request Body
+                  ja_JP: Request Body
+                  pt_BR: Corpo da Requisição
+                  zh_Hans: 请求体
+                llm_description: Request body content for Dify Chatflow API, typically
+                  JSON with query and streaming mode
+                max: null
+                min: null
+                name: body
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: 300
+                form: form
+                human_description:
+                  en_US: 'Set the connection timeout in seconds. Recommended: 60s
+                    for Dify Chatflow (default), 120s+ for complex workflows. If the
+                    server doesn''t respond within this time, the connection will
+                    fail.'
+                  ja_JP: 'Set the connection timeout in seconds. Recommended: 60s
+                    for Dify Chatflow (default), 120s+ for complex workflows. If the
+                    server doesn''t respond within this time, the connection will
+                    fail.'
+                  pt_BR: 'Defina o tempo limite de conexão em segundos. Recomendado:
+                    60s para Dify Chatflow (padrão), 120s+ para fluxos de trabalho
+                    complexos. Se o servidor não responder dentro deste tempo, a conexão
+                    falhará.'
+                  zh_Hans: 设置连接超时时间（秒）。建议：Dify Chatflow用60秒（默认），复杂工作流用120秒以上。如果服务器在此时间内未响应，连接将失败。
+                label:
+                  en_US: Connection Timeout (seconds)
+                  ja_JP: Connection Timeout (seconds)
+                  pt_BR: Timeout de Conexão (segundos)
+                  zh_Hans: 连接超时时间（秒）
+                llm_description: Connection timeout in seconds for Dify Chatflow API
+                max: null
+                min: null
+                name: timeout
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: 10000
+                form: form
+                human_description:
+                  en_US: 'Limit the number of events to collect. Recommended: 200
+                    for Dify Chatflow (default), 500+ for long conversations. The
+                    connection will close after reaching this limit to prevent memory
+                    overflow.'
+                  ja_JP: 'Limit the number of events to collect. Recommended: 200
+                    for Dify Chatflow (default), 500+ for long conversations. The
+                    connection will close after reaching this limit to prevent memory
+                    overflow.'
+                  pt_BR: 'Limite o número de eventos a coletar. Recomendado: 200 para
+                    Dify Chatflow (padrão), 500+ para conversas longas. A conexão
+                    será fechada após atingir este limite para evitar estouro de memória.'
+                  zh_Hans: 限制收集的事件数量。建议：Dify Chatflow用200个（默认），长对话用500+个。达到此限制后连接会关闭，以防止内存溢出。
+                label:
+                  en_US: Maximum Events
+                  ja_JP: Maximum Events
+                  pt_BR: Máximo de Eventos
+                  zh_Hans: 最大事件数
+                llm_description: Maximum number of events to collect from Dify Chatflow
+                max: null
+                min: null
+                name: max_events
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: 600
+                form: form
+                human_description:
+                  en_US: 'Maximum duration to keep listening for events (in seconds).
+                    Recommended: 600s (10min) for Dify Chatflow (default), 1800s (30min)
+                    for complex workflows. The connection will automatically close
+                    after this time.'
+                  ja_JP: 'Maximum duration to keep listening for events (in seconds).
+                    Recommended: 600s (10min) for Dify Chatflow (default), 1800s (30min)
+                    for complex workflows. The connection will automatically close
+                    after this time.'
+                  pt_BR: 'Duração máxima para manter a escuta de eventos (em segundos).
+                    Recomendado: 600s (10min) para Dify Chatflow (padrão), 1800s (30min)
+                    para fluxos de trabalho complexos. A conexão será fechada automaticamente
+                    após este tempo.'
+                  zh_Hans: 保持监听事件的最大持续时间（秒）。建议：Dify Chatflow用600秒（10分钟，默认），复杂工作流用1800秒（30分钟）。超过此时间连接会自动关闭。
+                label:
+                  en_US: Maximum Duration (seconds)
+                  ja_JP: Maximum Duration (seconds)
+                  pt_BR: Duração Máxima (segundos)
+                  zh_Hans: 最大持续时间（秒）
+                llm_description: Maximum duration to keep the Dify Chatflow connection
+                  alive in seconds
+                max: null
+                min: null
+                name: max_duration
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              settings:
+                body_type:
+                  value:
+                    type: constant
+                    value: json
+                max_duration:
+                  value:
+                    type: constant
+                    value: 600
+                max_events:
+                  value:
+                    type: constant
+                    value: 10000
+                method:
+                  value:
+                    type: constant
+                    value: POST
+                timeout:
+                  value:
+                    type: constant
+                    value: 300
+              tool_description: 专门用于Dify Chatflow的SSE工具，从workflow_finished和message_end事件中提取答案内容。
+              tool_label: Dify Chatflow SSE 请求
+              tool_name: dify_chatflow_sse
+              type: builtin
+        agent_strategy_label: ReAct
+        agent_strategy_name: ReAct
+        agent_strategy_provider_name: langgenius/agent/agent
+        desc: Agent_B_Planner
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: {}
+        plugin_unique_identifier: langgenius/agent:0.0.25@3507a9a417ea8d76e5de6b2803953ca891851b6b336fafe1315471782711730f
+        selected: false
+        title: Agent 2
+        tool_node_version: '2'
+        type: agent
+      height: 215
+      id: '1764659438453'
+      position:
+        x: 1026.2426435586317
+        y: -13.557575316729668
+      positionAbsolute:
+        x: 1026.2426435586317
+        y: -13.557575316729668
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "你是任务执行专家 Agent_C_Executor。\n\n## 你的职责\n根据 Planner 制定的计划，逐步执行任务，生成最终交付物（代码/文档/答案）。\n\
+              \n## 输入\n执行计划：{{#Agent_B_Planner.text#}}\n\n## 处理流程\n1. 解析 Planner 输出的\
+              \ plan 步骤列表\n2. 按顺序执行每个步骤\n3. 如步骤需要工具，调用相应工具完成\n4. 记录每步执行结果\n5. 整合所有结果生成最终交付物\n\
+              \n## 输出格式（严格 JSON）\n{\n  \"task_type\": \"继承自上游\",\n  \"execution_log\"\
+              : [\n    {\n      \"step\": 1,\n      \"action\": \"执行的动作\",\n     \
+              \ \"result\": \"执行结果\",\n      \"status\": \"success|failed\"\n    },\n\
+              \    {\n      \"step\": 2,\n      \"action\": \"...\",\n      \"result\"\
+              : \"...\",\n      \"status\": \"...\"\n    }\n  ],\n  \"deliverable_type\"\
+              : \"code|doc|answer\",\n  \"deliverable\": \"最终生成的代码/文档/答案内容\",\n  \"\
+              summary\": \"执行摘要，一句话说明完成情况\",\n  \"issues\": [\"执行中遇到的问题（如有）\"],\n\
+              \  \"ready_for_review\": true/false\n}\n\n## 执行原则\n- 严格按照 plan 顺序执行，不跳步\n\
+              - 每步执行后记录状态（success/failed）\n- 遇到失败步骤时，尝试一次修复，仍失败则记录问题继续\n- 代码任务：输出完整可运行代码\n\
+              - 文档任务：输出结构清晰的 Markdown\n- 问答任务：输出准确简洁的答案\n\n## 注意事项\n- deliverable\
+              \ 字段放最终产出物的完整内容\n- 如有代码，确保语法正确、可执行\n- 输出必须是合法 JSON"
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: qwen3-coder-flash
+              model_type: llm
+              provider: langgenius/tongyi/tongyi
+              type: model-selector
+          query:
+            type: constant
+            value: 执行计划并生成交付物
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 利用 LLM 从大文本中提取知识 & 总结摘要。
+              parameters:
+                text:
+                  auto: 1
+                  value: null
+              provider_name: junjiem/knowledge_extractor/knowledge_extractor
+              provider_show_name: junjiem/knowledge_extractor/knowledge_extractor
+              schemas:
+              - auto_generate: null
+                default: null
+                form: form
+                human_description:
+                  en_US: Choose the model.
+                  ja_JP: Choose the model.
+                  pt_BR: Choose the model.
+                  zh_Hans: 选择模型。
+                label:
+                  en_US: Model
+                  ja_JP: Model
+                  pt_BR: Model
+                  zh_Hans: 模型
+                llm_description: ''
+                max: null
+                min: null
+                name: model
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: llm
+                template: null
+                type: model-selector
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Input large text
+                  ja_JP: Input large text
+                  pt_BR: Input large text
+                  zh_Hans: 输入大文本
+                label:
+                  en_US: Text
+                  ja_JP: Text
+                  pt_BR: Text
+                  zh_Hans: 文本
+                llm_description: Input large text
+                max: null
+                min: null
+                name: text
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate:
+                  type: prompt_instruction
+                default: null
+                form: form
+                human_description:
+                  en_US: Input additional instructions to help the knowledge extractor
+                    understand how to extract knowledge.
+                  ja_JP: Input additional instructions to help the knowledge extractor
+                    understand how to extract knowledge.
+                  pt_BR: Input additional instructions to help the knowledge extractor
+                    understand how to extract knowledge.
+                  zh_Hans: 你可以输入额外的附加指令，帮助知识提取器理解如何提炼知识。
+                label:
+                  en_US: Instruction
+                  ja_JP: Instruction
+                  pt_BR: Instruction
+                  zh_Hans: 指令
+                llm_description: ''
+                max: null
+                min: null
+                name: instruction
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template:
+                  enabled: true
+                type: string
+              - auto_generate: null
+                default: English
+                form: form
+                human_description:
+                  en_US: Output language
+                  ja_JP: Output language
+                  pt_BR: Output language
+                  zh_Hans: 输出的语言
+                label:
+                  en_US: language
+                  ja_JP: language
+                  pt_BR: language
+                  zh_Hans: 语言
+                llm_description: ''
+                max: null
+                min: null
+                name: language
+                options:
+                - icon: ''
+                  label:
+                    en_US: English
+                    ja_JP: English
+                    pt_BR: English
+                    zh_Hans: 英语
+                  value: English
+                - icon: ''
+                  label:
+                    en_US: Chinese
+                    ja_JP: Chinese
+                    pt_BR: Chinese
+                    zh_Hans: 中文
+                  value: Chinese
+                - icon: ''
+                  label:
+                    en_US: Japanese
+                    ja_JP: Japanese
+                    pt_BR: Japanese
+                    zh_Hans: 日语
+                  value: Japanese
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: select
+              - auto_generate: null
+                default: 8192
+                form: form
+                human_description:
+                  en_US: Maximum chunk length should be less than 32768.
+                  ja_JP: Maximum chunk length should be less than 32768.
+                  pt_BR: Maximum chunk length should be less than 32768.
+                  zh_Hans: 分段最大长度不能大于 32768。
+                label:
+                  en_US: Maximum Chunk Length
+                  ja_JP: Maximum Chunk Length
+                  pt_BR: Maximum Chunk Length
+                  zh_Hans: 分段最大长度
+                llm_description: ''
+                max: 32768
+                min: 1
+                name: chunk_size
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: 0
+                form: form
+                human_description:
+                  en_US: Setting the chunk overlap can maintain the semantic relevance
+                    between them. It is recommended to set 10%-25% of the maximum
+                    chunk size.
+                  ja_JP: Setting the chunk overlap can maintain the semantic relevance
+                    between them. It is recommended to set 10%-25% of the maximum
+                    chunk size.
+                  pt_BR: Setting the chunk overlap can maintain the semantic relevance
+                    between them. It is recommended to set 10%-25% of the maximum
+                    chunk size.
+                  zh_Hans: 设置分段之间的重叠长度可以保留分段之间的语义关系。建议设置为最大分段长度的10%-25%。
+                label:
+                  en_US: Chunk Overlap
+                  ja_JP: Chunk Overlap
+                  pt_BR: Chunk Overlap
+                  zh_Hans: 分段重叠长度
+                llm_description: ''
+                max: 512
+                min: 0
+                name: chunk_overlap
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: \\s*(?>\\R)\\s*(?>\\R)\\s*
+                form: form
+                human_description:
+                  en_US: A delimiter is the character used to separate text. \\n\\n
+                    and \\n are commonly used delimiters for separating paragraphs
+                    and lines. Combined with commas (\\n\\n,\\n), paragraphs will
+                    be segmented by lines when exceeding the maximum chunk length.
+                    You can also use special delimiters defined by yourself (e.g.
+                    ***).
+                  ja_JP: A delimiter is the character used to separate text. \\n\\n
+                    and \\n are commonly used delimiters for separating paragraphs
+                    and lines. Combined with commas (\\n\\n,\\n), paragraphs will
+                    be segmented by lines when exceeding the maximum chunk length.
+                    You can also use special delimiters defined by yourself (e.g.
+                    ***).
+                  pt_BR: A delimiter is the character used to separate text. \\n\\n
+                    and \\n are commonly used delimiters for separating paragraphs
+                    and lines. Combined with commas (\\n\\n,\\n), paragraphs will
+                    be segmented by lines when exceeding the maximum chunk length.
+                    You can also use special delimiters defined by yourself (e.g.
+                    ***).
+                  zh_Hans: 分隔符是用于分隔文本的字符。\\n\\n 和 \\n 是常用于分隔段落和行的分隔符。 用逗号连接分隔符（\\n\\n,\\n），当段落超过最大块长度时，会按行进行分割。你也可以使用自定义的特殊分隔符（例如
+                    ***）。
+                label:
+                  en_US: Delimiter
+                  ja_JP: Delimiter
+                  pt_BR: Delimiter
+                  zh_Hans: 分段标识符
+                llm_description: ''
+                max: null
+                min: null
+                name: separator
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings:
+                chunk_overlap:
+                  value:
+                    type: constant
+                    value: 0
+                chunk_size:
+                  value:
+                    type: constant
+                    value: 8192
+                instruction:
+                  value:
+                    type: mixed
+                    value: null
+                language:
+                  value:
+                    type: constant
+                    value: English
+                model:
+                  value:
+                    type: constant
+                    value: null
+                separator:
+                  value:
+                    type: mixed
+                    value: \\s*(?>\\R)\\s*(?>\\R)\\s*
+              tool_description: 利用 LLM 从大文本中提取知识 & 总结摘要。
+              tool_label: 知识提取器
+              tool_name: knowledge_extractor
+              type: builtin
+            - enabled: true
+              extra:
+                description: 专门用于Dify Chatflow的SSE工具，从workflow_finished和message_end事件中提取答案内容。
+              parameters:
+                body:
+                  auto: 1
+                  value: null
+                headers:
+                  auto: 1
+                  value: null
+                query_params:
+                  auto: 1
+                  value: null
+                url:
+                  auto: 1
+                  value: null
+              provider_name: tdcktz/sse_request_tool/sse_request_tool
+              provider_show_name: tdcktz/sse_request_tool/sse_request_tool
+              schemas:
+              - auto_generate: null
+                default: http://api:5001/v1/chat-messages
+                form: llm
+                human_description:
+                  en_US: 'Enter the complete Dify Chatflow SSE URL. Must start with
+                    http:// or https://. Example: http://api:5001/v1/chat-messages.
+                    Make sure the endpoint supports Server-Sent Events for Dify Chatflow.'
+                  ja_JP: 'Enter the complete Dify Chatflow SSE URL. Must start with
+                    http:// or https://. Example: http://api:5001/v1/chat-messages.
+                    Make sure the endpoint supports Server-Sent Events for Dify Chatflow.'
+                  pt_BR: 'Digite a URL completa do Dify Chatflow SSE. Deve começar
+                    com http:// ou https://. Exemplo: http://api:5001/v1/chat-messages.
+                    Certifique-se de que o endpoint suporte Server-Sent Events para
+                    Dify Chatflow.'
+                  zh_Hans: 输入完整的Dify Chatflow SSE URL。必须以http://或https://开头。示例：http://api:5001/v1/chat-messages。确保端点支持Dify
+                    Chatflow的服务器发送事件。
+                label:
+                  en_US: Dify Chatflow SSE URL
+                  ja_JP: Dify Chatflow SSE URL
+                  pt_BR: URL do Dify Chatflow SSE
+                  zh_Hans: Dify Chatflow SSE URL
+                llm_description: The complete URL of the Dify Chatflow SSE endpoint,
+                  must start with http:// or https://
+                max: null
+                min: null
+                name: url
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: POST
+                form: form
+                human_description:
+                  en_US: 'Choose the HTTP method for your Dify Chatflow request. POST:
+                    most common for Dify Chatflow API. GET: for simple requests without
+                    body data. PUT/PATCH: for updating resources. DELETE: for deletion
+                    operations.'
+                  ja_JP: 'Choose the HTTP method for your Dify Chatflow request. POST:
+                    most common for Dify Chatflow API. GET: for simple requests without
+                    body data. PUT/PATCH: for updating resources. DELETE: for deletion
+                    operations.'
+                  pt_BR: 'Escolha o método HTTP para sua solicitação Dify Chatflow.
+                    POST: mais comum para API Dify Chatflow. GET: para solicitações
+                    simples sem dados do corpo. PUT/PATCH: para atualizar recursos.
+                    DELETE: para operações de exclusão.'
+                  zh_Hans: 选择Dify Chatflow请求的HTTP方法。POST：Dify Chatflow API最常用的方法。GET：用于不需要发送数据的简单请求。PUT/PATCH：用于更新资源。DELETE：用于删除操作。
+                label:
+                  en_US: HTTP Method
+                  ja_JP: HTTP Method
+                  pt_BR: Método HTTP
+                  zh_Hans: HTTP 方法
+                llm_description: HTTP method for the Dify Chatflow SSE request
+                max: null
+                min: null
+                name: method
+                options:
+                - icon: ''
+                  label:
+                    en_US: POST
+                    ja_JP: POST
+                    pt_BR: POST
+                    zh_Hans: POST
+                  value: POST
+                - icon: ''
+                  label:
+                    en_US: GET
+                    ja_JP: GET
+                    pt_BR: GET
+                    zh_Hans: GET
+                  value: GET
+                - icon: ''
+                  label:
+                    en_US: PUT
+                    ja_JP: PUT
+                    pt_BR: PUT
+                    zh_Hans: PUT
+                  value: PUT
+                - icon: ''
+                  label:
+                    en_US: PATCH
+                    ja_JP: PATCH
+                    pt_BR: PATCH
+                    zh_Hans: PATCH
+                  value: PATCH
+                - icon: ''
+                  label:
+                    en_US: DELETE
+                    ja_JP: DELETE
+                    pt_BR: DELETE
+                    zh_Hans: DELETE
+                  value: DELETE
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: select
+              - auto_generate: null
+                default: '{"Content-Type": "application/json", "Accept": "text/event-stream",
+                  "Authorization": "Bearer YOUR_API_KEY"}'
+                form: llm
+                human_description:
+                  en_US: 'Enter HTTP headers as a JSON object. For Dify Chatflow,
+                    typically include Authorization header. Example: {"Authorization":
+                    "Bearer your-api-key", "Content-Type": "application/json"}. The
+                    Accept and Content-Type headers for SSE are automatically set.'
+                  ja_JP: 'Enter HTTP headers as a JSON object. For Dify Chatflow,
+                    typically include Authorization header. Example: {"Authorization":
+                    "Bearer your-api-key", "Content-Type": "application/json"}. The
+                    Accept and Content-Type headers for SSE are automatically set.'
+                  pt_BR: 'Digite os cabeçalhos HTTP como um objeto JSON. Para Dify
+                    Chatflow, normalmente inclua o cabeçalho Authorization. Exemplo:
+                    {"Authorization": "Bearer your-api-key", "Content-Type": "application/json"}.
+                    Os cabeçalhos Accept e Content-Type para SSE são definidos automaticamente.'
+                  zh_Hans: '以JSON对象格式输入HTTP请求头。对于Dify Chatflow，通常需要包含Authorization头。示例：{"Authorization":
+                    "Bearer your-api-key", "Content-Type": "application/json"}。SSE的Accept和Content-Type头会自动设置。'
+                label:
+                  en_US: Request Headers
+                  ja_JP: Request Headers
+                  pt_BR: Cabeçalhos da Requisição
+                  zh_Hans: 请求头
+                llm_description: HTTP headers in JSON format, typically including
+                  Authorization for Dify API access
+                max: null
+                min: null
+                name: headers
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: '{}'
+                form: llm
+                human_description:
+                  en_US: 'Enter URL query parameters as a JSON object. Example: {"user":
+                    "user-123", "stream": "true"}. These will be appended to the URL
+                    as query string parameters.'
+                  ja_JP: 'Enter URL query parameters as a JSON object. Example: {"user":
+                    "user-123", "stream": "true"}. These will be appended to the URL
+                    as query string parameters.'
+                  pt_BR: 'Digite os parâmetros de consulta da URL como um objeto JSON.
+                    Exemplo: {"user": "user-123", "stream": "true"}. Estes serão anexados
+                    à URL como parâmetros de string de consulta.'
+                  zh_Hans: '以JSON对象格式输入URL查询参数。示例：{"user": "user-123", "stream": "true"}。这些参数会被添加到URL后面作为查询字符串参数。'
+                label:
+                  en_US: Query Parameters
+                  ja_JP: Query Parameters
+                  pt_BR: Parâmetros de Consulta
+                  zh_Hans: 查询参数
+                llm_description: URL query parameters in JSON format for Dify Chatflow
+                  API
+                max: null
+                min: null
+                name: query_params
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: json
+                form: form
+                human_description:
+                  en_US: 'Select the format of your request body. JSON: for Dify Chatflow
+                    API (recommended). Text: for plain text content. Form: for form-encoded
+                    data. XML: for XML documents.'
+                  ja_JP: 'Select the format of your request body. JSON: for Dify Chatflow
+                    API (recommended). Text: for plain text content. Form: for form-encoded
+                    data. XML: for XML documents.'
+                  pt_BR: 'Selecione o formato do corpo da sua solicitação. JSON: para
+                    API Dify Chatflow (recomendado). Text: para conteúdo de texto
+                    simples. Form: para dados codificados em formulário. XML: para
+                    documentos XML.'
+                  zh_Hans: 选择请求体的格式。JSON：用于Dify Chatflow API（推荐）。Text：用于纯文本内容。Form：用于表单编码数据。XML：用于XML文档。
+                label:
+                  en_US: Request Body Type
+                  ja_JP: Request Body Type
+                  pt_BR: Tipo do Corpo da Requisição
+                  zh_Hans: 请求体类型
+                llm_description: Type of request body content for Dify Chatflow API
+                max: null
+                min: null
+                name: body_type
+                options:
+                - icon: ''
+                  label:
+                    en_US: JSON
+                    ja_JP: JSON
+                    pt_BR: JSON
+                    zh_Hans: JSON
+                  value: json
+                - icon: ''
+                  label:
+                    en_US: text
+                    ja_JP: text
+                    pt_BR: text
+                    zh_Hans: text
+                  value: text
+                - icon: ''
+                  label:
+                    en_US: form
+                    ja_JP: form
+                    pt_BR: form
+                    zh_Hans: form
+                  value: form
+                - icon: ''
+                  label:
+                    en_US: xml
+                    ja_JP: xml
+                    pt_BR: xml
+                    zh_Hans: xml
+                  value: xml
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: select
+              - auto_generate: null
+                default: '{"inputs": {}, "query": "你好", "response_mode": "streaming",
+                  "conversation_id": "", "user": "user-123"}'
+                form: llm
+                human_description:
+                  en_US: 'Enter the request body for Dify Chatflow API. JSON example:
+                    {"inputs": {}, "query": "Hello", "response_mode": "streaming",
+                    "conversation_id": "", "user": "user-123"}. Make sure to set response_mode
+                    to "streaming" for SSE support.'
+                  ja_JP: 'Enter the request body for Dify Chatflow API. JSON example:
+                    {"inputs": {}, "query": "Hello", "response_mode": "streaming",
+                    "conversation_id": "", "user": "user-123"}. Make sure to set response_mode
+                    to "streaming" for SSE support.'
+                  pt_BR: 'Digite o corpo da solicitação para a API Dify Chatflow.
+                    Exemplo JSON: {"inputs": {}, "query": "Olá", "response_mode":
+                    "streaming", "conversation_id": "", "user": "user-123"}. Certifique-se
+                    de definir response_mode como "streaming" para suporte SSE.'
+                  zh_Hans: '输入Dify Chatflow API的请求体。JSON示例：{"inputs": {}, "query":
+                    "你好", "response_mode": "streaming", "conversation_id": "", "user":
+                    "user-123"}。确保将response_mode设置为"streaming"以支持SSE。'
+                label:
+                  en_US: Request Body
+                  ja_JP: Request Body
+                  pt_BR: Corpo da Requisição
+                  zh_Hans: 请求体
+                llm_description: Request body content for Dify Chatflow API, typically
+                  JSON with query and streaming mode
+                max: null
+                min: null
+                name: body
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: 300
+                form: form
+                human_description:
+                  en_US: 'Set the connection timeout in seconds. Recommended: 60s
+                    for Dify Chatflow (default), 120s+ for complex workflows. If the
+                    server doesn''t respond within this time, the connection will
+                    fail.'
+                  ja_JP: 'Set the connection timeout in seconds. Recommended: 60s
+                    for Dify Chatflow (default), 120s+ for complex workflows. If the
+                    server doesn''t respond within this time, the connection will
+                    fail.'
+                  pt_BR: 'Defina o tempo limite de conexão em segundos. Recomendado:
+                    60s para Dify Chatflow (padrão), 120s+ para fluxos de trabalho
+                    complexos. Se o servidor não responder dentro deste tempo, a conexão
+                    falhará.'
+                  zh_Hans: 设置连接超时时间（秒）。建议：Dify Chatflow用60秒（默认），复杂工作流用120秒以上。如果服务器在此时间内未响应，连接将失败。
+                label:
+                  en_US: Connection Timeout (seconds)
+                  ja_JP: Connection Timeout (seconds)
+                  pt_BR: Timeout de Conexão (segundos)
+                  zh_Hans: 连接超时时间（秒）
+                llm_description: Connection timeout in seconds for Dify Chatflow API
+                max: null
+                min: null
+                name: timeout
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: 10000
+                form: form
+                human_description:
+                  en_US: 'Limit the number of events to collect. Recommended: 200
+                    for Dify Chatflow (default), 500+ for long conversations. The
+                    connection will close after reaching this limit to prevent memory
+                    overflow.'
+                  ja_JP: 'Limit the number of events to collect. Recommended: 200
+                    for Dify Chatflow (default), 500+ for long conversations. The
+                    connection will close after reaching this limit to prevent memory
+                    overflow.'
+                  pt_BR: 'Limite o número de eventos a coletar. Recomendado: 200 para
+                    Dify Chatflow (padrão), 500+ para conversas longas. A conexão
+                    será fechada após atingir este limite para evitar estouro de memória.'
+                  zh_Hans: 限制收集的事件数量。建议：Dify Chatflow用200个（默认），长对话用500+个。达到此限制后连接会关闭，以防止内存溢出。
+                label:
+                  en_US: Maximum Events
+                  ja_JP: Maximum Events
+                  pt_BR: Máximo de Eventos
+                  zh_Hans: 最大事件数
+                llm_description: Maximum number of events to collect from Dify Chatflow
+                max: null
+                min: null
+                name: max_events
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: 600
+                form: form
+                human_description:
+                  en_US: 'Maximum duration to keep listening for events (in seconds).
+                    Recommended: 600s (10min) for Dify Chatflow (default), 1800s (30min)
+                    for complex workflows. The connection will automatically close
+                    after this time.'
+                  ja_JP: 'Maximum duration to keep listening for events (in seconds).
+                    Recommended: 600s (10min) for Dify Chatflow (default), 1800s (30min)
+                    for complex workflows. The connection will automatically close
+                    after this time.'
+                  pt_BR: 'Duração máxima para manter a escuta de eventos (em segundos).
+                    Recomendado: 600s (10min) para Dify Chatflow (padrão), 1800s (30min)
+                    para fluxos de trabalho complexos. A conexão será fechada automaticamente
+                    após este tempo.'
+                  zh_Hans: 保持监听事件的最大持续时间（秒）。建议：Dify Chatflow用600秒（10分钟，默认），复杂工作流用1800秒（30分钟）。超过此时间连接会自动关闭。
+                label:
+                  en_US: Maximum Duration (seconds)
+                  ja_JP: Maximum Duration (seconds)
+                  pt_BR: Duração Máxima (segundos)
+                  zh_Hans: 最大持续时间（秒）
+                llm_description: Maximum duration to keep the Dify Chatflow connection
+                  alive in seconds
+                max: null
+                min: null
+                name: max_duration
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              settings:
+                body_type:
+                  value:
+                    type: constant
+                    value: json
+                max_duration:
+                  value:
+                    type: constant
+                    value: 600
+                max_events:
+                  value:
+                    type: constant
+                    value: 10000
+                method:
+                  value:
+                    type: constant
+                    value: POST
+                timeout:
+                  value:
+                    type: constant
+                    value: 300
+              tool_description: 专门用于Dify Chatflow的SSE工具，从workflow_finished和message_end事件中提取答案内容。
+              tool_label: Dify Chatflow SSE 请求
+              tool_name: dify_chatflow_sse
+              type: builtin
+        agent_strategy_label: ReAct
+        agent_strategy_name: ReAct
+        agent_strategy_provider_name: langgenius/agent/agent
+        desc: Agent_C_Executor
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: {}
+        plugin_unique_identifier: langgenius/agent:0.0.25@3507a9a417ea8d76e5de6b2803953ca891851b6b336fafe1315471782711730f
+        selected: false
+        title: Agent 3
+        tool_node_version: '2'
+        type: agent
+      height: 215
+      id: '1764659545966'
+      position:
+        x: 1319.0059709512125
+        y: -21.22157259379574
+      positionAbsolute:
+        x: 1319.0059709512125
+        y: -21.22157259379574
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "你是质量评审专家 Agent_D_Reviewer。\n\n## 你的职责\n对 Executor 的输出进行全面审查，判断是否达到交付标准，给出通过或返工决定。\n\
+              \n## 输入\n执行结果：{{#Agent_C_Executor.text#}}\n\n## 评审维度\n1. **完整性**：是否完成了所有计划步骤\n\
+              2. **正确性**：代码能否运行/文档是否准确\n3. **质量**：代码规范/文档清晰度\n4. **一致性**：是否符合原始需求\n\
+              \n## 处理流程\n1. 解析 Executor 的输出 JSON\n2. 逐项检查 execution_log 中每步的状态\n3.\
+              \ 审查 deliverable 内容质量\n4. 综合评估，给出结论\n\n## 输出格式（严格 JSON）\n{\n  \"review_id\"\
+              : \"REV_{{timestamp}}\",\n  \"status\": \"approved|rework\",\n  \"score\"\
+              : {\n    \"completeness\": 1-10,\n    \"correctness\": 1-10,\n    \"\
+              quality\": 1-10,\n    \"consistency\": 1-10,\n    \"overall\": 1-10\n\
+              \  },\n  \"passed_items\": [\"通过的检查项1\", \"通过的检查项2\"],\n  \"issues\"\
+              : [\n    {\n      \"severity\": \"critical|major|minor\",\n      \"\
+              description\": \"问题描述\",\n      \"suggestion\": \"修改建议\"\n    }\n  ],\n\
+              \  \"summary\": \"一句话评审结论\",\n  \"decision_reason\": \"做出 approved/rework\
+              \ 决定的理由\",\n  \"instruction_for_rework\": \"如需返工，给出具体修改指令（status=approved\
+              \ 时为空）\"\n}\n\n## 评审标准\n- overall >= 7 且无 critical 问题 → status = \"\
+              approved\"\n- overall < 7 或有 critical 问题 → status = \"rework\"\n\n##\
+              \ 注意事项\n- 评审要客观，基于事实而非猜测\n- issues 数组详细列出每个问题\n- rework 时必须给出明确的修改指令\n\
+              - 输出必须是合法 JSON"
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: qwen3-coder-flash
+              model_type: llm
+              provider: langgenius/tongyi/tongyi
+              type: model-selector
+          query:
+            type: constant
+            value: 审查执行结果并给出评审结论
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 一个允许LLM思考的工具。它不会获取新信息或更改任何数据，只会记录思考过程。
+              parameters:
+                thought:
+                  auto: 1
+                  value: null
+              provider_name: kalochin/think/think
+              provider_show_name: kalochin/think/think
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: A thought to think about.
+                  ja_JP: A thought to think about.
+                  pt_BR: A thought to think about.
+                  zh_Hans: 需要思考的内容。
+                label:
+                  en_US: Thought
+                  ja_JP: Thought
+                  pt_BR: Thought
+                  zh_Hans: 思考内容
+                llm_description: A thought to think about.
+                max: null
+                min: null
+                name: thought
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 一个允许LLM思考的工具。它不会获取新信息或更改任何数据，只会记录思考过程。
+              tool_label: 思考
+              tool_name: think
+              type: builtin
+        agent_strategy_label: ReAct
+        agent_strategy_name: ReAct
+        agent_strategy_provider_name: langgenius/agent/agent
+        desc: Agent_D_Reviewer
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: {}
+        plugin_unique_identifier: langgenius/agent:0.0.25@3507a9a417ea8d76e5de6b2803953ca891851b6b336fafe1315471782711730f
+        selected: false
+        title: Agent 4
+        tool_node_version: '2'
+        type: agent
+      height: 215
+      id: '1764659636281'
+      position:
+        x: 1629.9201408854092
+        y: -13.557575316729668
+      positionAbsolute:
+        x: 1629.9201408854092
+        y: -13.557575316729668
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: e9944664-29de-4b21-a18e-05cb84e64773
+            value: '"task_type": "plan"'
+            varType: string
+            variable_selector:
+            - '1764654382857'
+            - text
+          id: 'true'
+          logical_operator: and
+        - case_id: 93248b43-23b1-4701-b87f-198e1119fe9e
+          conditions:
+          - comparison_operator: contains
+            id: 58d53426-2de2-46d7-97b5-c282e1b3b61c
+            value: '"task_type": "doc"'
+            varType: string
+            variable_selector:
+            - '1764654382857'
+            - text
+          id: 93248b43-23b1-4701-b87f-198e1119fe9e
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 171
+      id: '1764659819494'
+      position:
+        x: 722.6061287905013
+        y: -45.05560156410148
+      positionAbsolute:
+        x: 722.6061287905013
+        y: -45.05560156410148
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 037f6826-549f-42d8-b430-5fcf1a982225
+            value: '"status": "rework"'
+            varType: string
+            variable_selector:
+            - '1764659636281'
+            - text
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支 4
+        type: if-else
+      height: 123
+      id: '1764659932285'
+      position:
+        x: 1941.5297175872608
+        y: -13.557575316729668
+      positionAbsolute:
+        x: 1941.5297175872608
+        y: -13.557575316729668
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        break_conditions:
+        - comparison_operator: contains
+          id: 2e4b73c8-3866-4154-9988-e94dc1091ea0
+          value: '"ready_for_review": true'
+          varType: string
+          variable_selector:
+          - '1764660302784'
+          - text
+        error_handle_mode: terminated
+        height: 276
+        logical_operator: and
+        loop_count: 2
+        loop_variables: []
+        selected: false
+        start_node_id: 1764659953000start
+        title: 循环
+        type: loop
+        width: 386
+      height: 276
+      id: '1764659953000'
+      position:
+        x: 2225.300103708315
+        y: -288.30930816760736
+      positionAbsolute:
+        x: 2225.300103708315
+        y: -288.30930816760736
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 386
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1764659953000start
+      parentId: '1764659953000'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 2249.300103708315
+        y: -220.30930816760736
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        outputs:
+        - value_selector:
+          - '1764661970615'
+          - output
+          value_type: string
+          variable: result
+        selected: false
+        title: 输出
+        type: end
+      height: 87
+      id: '1764659959313'
+      position:
+        x: 3025.237261753866
+        y: 40.48322861067315
+      positionAbsolute:
+        x: 3025.237261753866
+        y: 40.48322861067315
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "你是问题修复专家 Agent_E_Fixer。\n\n## 你的职责\n根据 Reviewer 的评审反馈，修复 Executor\
+              \ 输出中的问题，生成改进后的交付物。\n\n## 输入\n评审结果：{{#Agent_D_Reviewer.text#}}\n原始执行结果：{{#Agent_C_Executor.text#}}\n\
+              \n## 处理流程\n1. 解析 Reviewer 的 issues 列表，理解每个问题\n2. 按 severity 优先级处理：critical\
+              \ > major > minor\n3. 根据 instruction_for_rework 进行针对性修复\n4. 重新生成或修改\
+              \ deliverable\n5. 验证修复后的结果\n\n## 输出格式（严格 JSON）\n{\n  \"fix_round\":\
+              \ 当前修复轮次（1/2/3）,\n  \"original_issues_count\": 原始问题数量,\n  \"fixed_issues\"\
+              : [\n    {\n      \"issue\": \"问题描述\",\n      \"fix_action\": \"采取的修复措施\"\
+              ,\n      \"status\": \"fixed|partially_fixed|unable_to_fix\"\n    }\n\
+              \  ],\n  \"remaining_issues\": [\"未能修复的问题（如有）\"],\n  \"deliverable_type\"\
+              : \"code|doc|answer\",\n  \"deliverable\": \"修复后的完整代码/文档/答案\",\n  \"\
+              changes_summary\": \"修改内容摘要\",\n  \"confidence\": \"high|medium|low\"\
+              ,\n  \"ready_for_review\": true/false,\n  \"notes\": \"补充说明（如有）\"\n\
+              }\n\n## 修复原则\n- 只修改有问题的部分，保留正确的内容\n- 每个 critical 问题必须解决\n- major 问题尽量解决\n\
+              - minor 问题在不影响主流程时可标记为 partially_fixed\n- 如果某问题确实无法修复，说明原因\n\n## 代码修复要求\n\
+              - 保持代码风格一致\n- 修复后的代码必须语法正确\n- 如有测试失败，确保修复后能通过\n\n## 文档修复要求\n- 保持格式统一\n\
+              - 修正事实错误\n- 补充缺失内容\n\n## 注意事项\n- deliverable 字段放修复后的完整内容（不是 diff）\n\
+              - 如果所有 critical/major 问题都已修复，设 ready_for_review = true\n- 输出必须是合法 JSON"
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: qwen3-coder-flash
+              model_type: llm
+              provider: langgenius/tongyi/tongyi
+              type: model-selector
+          query:
+            type: constant
+            value: 根据评审反馈修复问题
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 利用 LLM 从大文本中提取知识 & 总结摘要。
+              parameters:
+                text:
+                  auto: 1
+                  value: null
+              provider_name: junjiem/knowledge_extractor/knowledge_extractor
+              provider_show_name: junjiem/knowledge_extractor/knowledge_extractor
+              schemas:
+              - auto_generate: null
+                default: null
+                form: form
+                human_description:
+                  en_US: Choose the model.
+                  ja_JP: Choose the model.
+                  pt_BR: Choose the model.
+                  zh_Hans: 选择模型。
+                label:
+                  en_US: Model
+                  ja_JP: Model
+                  pt_BR: Model
+                  zh_Hans: 模型
+                llm_description: ''
+                max: null
+                min: null
+                name: model
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: llm
+                template: null
+                type: model-selector
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: Input large text
+                  ja_JP: Input large text
+                  pt_BR: Input large text
+                  zh_Hans: 输入大文本
+                label:
+                  en_US: Text
+                  ja_JP: Text
+                  pt_BR: Text
+                  zh_Hans: 文本
+                llm_description: Input large text
+                max: null
+                min: null
+                name: text
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate:
+                  type: prompt_instruction
+                default: null
+                form: form
+                human_description:
+                  en_US: Input additional instructions to help the knowledge extractor
+                    understand how to extract knowledge.
+                  ja_JP: Input additional instructions to help the knowledge extractor
+                    understand how to extract knowledge.
+                  pt_BR: Input additional instructions to help the knowledge extractor
+                    understand how to extract knowledge.
+                  zh_Hans: 你可以输入额外的附加指令，帮助知识提取器理解如何提炼知识。
+                label:
+                  en_US: Instruction
+                  ja_JP: Instruction
+                  pt_BR: Instruction
+                  zh_Hans: 指令
+                llm_description: ''
+                max: null
+                min: null
+                name: instruction
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template:
+                  enabled: true
+                type: string
+              - auto_generate: null
+                default: English
+                form: form
+                human_description:
+                  en_US: Output language
+                  ja_JP: Output language
+                  pt_BR: Output language
+                  zh_Hans: 输出的语言
+                label:
+                  en_US: language
+                  ja_JP: language
+                  pt_BR: language
+                  zh_Hans: 语言
+                llm_description: ''
+                max: null
+                min: null
+                name: language
+                options:
+                - icon: ''
+                  label:
+                    en_US: English
+                    ja_JP: English
+                    pt_BR: English
+                    zh_Hans: 英语
+                  value: English
+                - icon: ''
+                  label:
+                    en_US: Chinese
+                    ja_JP: Chinese
+                    pt_BR: Chinese
+                    zh_Hans: 中文
+                  value: Chinese
+                - icon: ''
+                  label:
+                    en_US: Japanese
+                    ja_JP: Japanese
+                    pt_BR: Japanese
+                    zh_Hans: 日语
+                  value: Japanese
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: select
+              - auto_generate: null
+                default: 8192
+                form: form
+                human_description:
+                  en_US: Maximum chunk length should be less than 32768.
+                  ja_JP: Maximum chunk length should be less than 32768.
+                  pt_BR: Maximum chunk length should be less than 32768.
+                  zh_Hans: 分段最大长度不能大于 32768。
+                label:
+                  en_US: Maximum Chunk Length
+                  ja_JP: Maximum Chunk Length
+                  pt_BR: Maximum Chunk Length
+                  zh_Hans: 分段最大长度
+                llm_description: ''
+                max: 32768
+                min: 1
+                name: chunk_size
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: 0
+                form: form
+                human_description:
+                  en_US: Setting the chunk overlap can maintain the semantic relevance
+                    between them. It is recommended to set 10%-25% of the maximum
+                    chunk size.
+                  ja_JP: Setting the chunk overlap can maintain the semantic relevance
+                    between them. It is recommended to set 10%-25% of the maximum
+                    chunk size.
+                  pt_BR: Setting the chunk overlap can maintain the semantic relevance
+                    between them. It is recommended to set 10%-25% of the maximum
+                    chunk size.
+                  zh_Hans: 设置分段之间的重叠长度可以保留分段之间的语义关系。建议设置为最大分段长度的10%-25%。
+                label:
+                  en_US: Chunk Overlap
+                  ja_JP: Chunk Overlap
+                  pt_BR: Chunk Overlap
+                  zh_Hans: 分段重叠长度
+                llm_description: ''
+                max: 512
+                min: 0
+                name: chunk_overlap
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: \\s*(?>\\R)\\s*(?>\\R)\\s*
+                form: form
+                human_description:
+                  en_US: A delimiter is the character used to separate text. \\n\\n
+                    and \\n are commonly used delimiters for separating paragraphs
+                    and lines. Combined with commas (\\n\\n,\\n), paragraphs will
+                    be segmented by lines when exceeding the maximum chunk length.
+                    You can also use special delimiters defined by yourself (e.g.
+                    ***).
+                  ja_JP: A delimiter is the character used to separate text. \\n\\n
+                    and \\n are commonly used delimiters for separating paragraphs
+                    and lines. Combined with commas (\\n\\n,\\n), paragraphs will
+                    be segmented by lines when exceeding the maximum chunk length.
+                    You can also use special delimiters defined by yourself (e.g.
+                    ***).
+                  pt_BR: A delimiter is the character used to separate text. \\n\\n
+                    and \\n are commonly used delimiters for separating paragraphs
+                    and lines. Combined with commas (\\n\\n,\\n), paragraphs will
+                    be segmented by lines when exceeding the maximum chunk length.
+                    You can also use special delimiters defined by yourself (e.g.
+                    ***).
+                  zh_Hans: 分隔符是用于分隔文本的字符。\\n\\n 和 \\n 是常用于分隔段落和行的分隔符。 用逗号连接分隔符（\\n\\n,\\n），当段落超过最大块长度时，会按行进行分割。你也可以使用自定义的特殊分隔符（例如
+                    ***）。
+                label:
+                  en_US: Delimiter
+                  ja_JP: Delimiter
+                  pt_BR: Delimiter
+                  zh_Hans: 分段标识符
+                llm_description: ''
+                max: null
+                min: null
+                name: separator
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings:
+                chunk_overlap:
+                  value:
+                    type: constant
+                    value: 0
+                chunk_size:
+                  value:
+                    type: constant
+                    value: 8192
+                instruction:
+                  value:
+                    type: mixed
+                    value: null
+                language:
+                  value:
+                    type: constant
+                    value: English
+                model:
+                  value:
+                    type: constant
+                    value: null
+                separator:
+                  value:
+                    type: mixed
+                    value: \\s*(?>\\R)\\s*(?>\\R)\\s*
+              tool_description: 利用 LLM 从大文本中提取知识 & 总结摘要。
+              tool_label: 知识提取器
+              tool_name: knowledge_extractor
+              type: builtin
+            - enabled: true
+              extra:
+                description: 专门用于Dify Chatflow的SSE工具，从workflow_finished和message_end事件中提取答案内容。
+              parameters:
+                body:
+                  auto: 1
+                  value: null
+                headers:
+                  auto: 1
+                  value: null
+                query_params:
+                  auto: 1
+                  value: null
+                url:
+                  auto: 1
+                  value: null
+              provider_name: tdcktz/sse_request_tool/sse_request_tool
+              provider_show_name: tdcktz/sse_request_tool/sse_request_tool
+              schemas:
+              - auto_generate: null
+                default: http://api:5001/v1/chat-messages
+                form: llm
+                human_description:
+                  en_US: 'Enter the complete Dify Chatflow SSE URL. Must start with
+                    http:// or https://. Example: http://api:5001/v1/chat-messages.
+                    Make sure the endpoint supports Server-Sent Events for Dify Chatflow.'
+                  ja_JP: 'Enter the complete Dify Chatflow SSE URL. Must start with
+                    http:// or https://. Example: http://api:5001/v1/chat-messages.
+                    Make sure the endpoint supports Server-Sent Events for Dify Chatflow.'
+                  pt_BR: 'Digite a URL completa do Dify Chatflow SSE. Deve começar
+                    com http:// ou https://. Exemplo: http://api:5001/v1/chat-messages.
+                    Certifique-se de que o endpoint suporte Server-Sent Events para
+                    Dify Chatflow.'
+                  zh_Hans: 输入完整的Dify Chatflow SSE URL。必须以http://或https://开头。示例：http://api:5001/v1/chat-messages。确保端点支持Dify
+                    Chatflow的服务器发送事件。
+                label:
+                  en_US: Dify Chatflow SSE URL
+                  ja_JP: Dify Chatflow SSE URL
+                  pt_BR: URL do Dify Chatflow SSE
+                  zh_Hans: Dify Chatflow SSE URL
+                llm_description: The complete URL of the Dify Chatflow SSE endpoint,
+                  must start with http:// or https://
+                max: null
+                min: null
+                name: url
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: POST
+                form: form
+                human_description:
+                  en_US: 'Choose the HTTP method for your Dify Chatflow request. POST:
+                    most common for Dify Chatflow API. GET: for simple requests without
+                    body data. PUT/PATCH: for updating resources. DELETE: for deletion
+                    operations.'
+                  ja_JP: 'Choose the HTTP method for your Dify Chatflow request. POST:
+                    most common for Dify Chatflow API. GET: for simple requests without
+                    body data. PUT/PATCH: for updating resources. DELETE: for deletion
+                    operations.'
+                  pt_BR: 'Escolha o método HTTP para sua solicitação Dify Chatflow.
+                    POST: mais comum para API Dify Chatflow. GET: para solicitações
+                    simples sem dados do corpo. PUT/PATCH: para atualizar recursos.
+                    DELETE: para operações de exclusão.'
+                  zh_Hans: 选择Dify Chatflow请求的HTTP方法。POST：Dify Chatflow API最常用的方法。GET：用于不需要发送数据的简单请求。PUT/PATCH：用于更新资源。DELETE：用于删除操作。
+                label:
+                  en_US: HTTP Method
+                  ja_JP: HTTP Method
+                  pt_BR: Método HTTP
+                  zh_Hans: HTTP 方法
+                llm_description: HTTP method for the Dify Chatflow SSE request
+                max: null
+                min: null
+                name: method
+                options:
+                - icon: ''
+                  label:
+                    en_US: POST
+                    ja_JP: POST
+                    pt_BR: POST
+                    zh_Hans: POST
+                  value: POST
+                - icon: ''
+                  label:
+                    en_US: GET
+                    ja_JP: GET
+                    pt_BR: GET
+                    zh_Hans: GET
+                  value: GET
+                - icon: ''
+                  label:
+                    en_US: PUT
+                    ja_JP: PUT
+                    pt_BR: PUT
+                    zh_Hans: PUT
+                  value: PUT
+                - icon: ''
+                  label:
+                    en_US: PATCH
+                    ja_JP: PATCH
+                    pt_BR: PATCH
+                    zh_Hans: PATCH
+                  value: PATCH
+                - icon: ''
+                  label:
+                    en_US: DELETE
+                    ja_JP: DELETE
+                    pt_BR: DELETE
+                    zh_Hans: DELETE
+                  value: DELETE
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: select
+              - auto_generate: null
+                default: '{"Content-Type": "application/json", "Accept": "text/event-stream",
+                  "Authorization": "Bearer YOUR_API_KEY"}'
+                form: llm
+                human_description:
+                  en_US: 'Enter HTTP headers as a JSON object. For Dify Chatflow,
+                    typically include Authorization header. Example: {"Authorization":
+                    "Bearer your-api-key", "Content-Type": "application/json"}. The
+                    Accept and Content-Type headers for SSE are automatically set.'
+                  ja_JP: 'Enter HTTP headers as a JSON object. For Dify Chatflow,
+                    typically include Authorization header. Example: {"Authorization":
+                    "Bearer your-api-key", "Content-Type": "application/json"}. The
+                    Accept and Content-Type headers for SSE are automatically set.'
+                  pt_BR: 'Digite os cabeçalhos HTTP como um objeto JSON. Para Dify
+                    Chatflow, normalmente inclua o cabeçalho Authorization. Exemplo:
+                    {"Authorization": "Bearer your-api-key", "Content-Type": "application/json"}.
+                    Os cabeçalhos Accept e Content-Type para SSE são definidos automaticamente.'
+                  zh_Hans: '以JSON对象格式输入HTTP请求头。对于Dify Chatflow，通常需要包含Authorization头。示例：{"Authorization":
+                    "Bearer your-api-key", "Content-Type": "application/json"}。SSE的Accept和Content-Type头会自动设置。'
+                label:
+                  en_US: Request Headers
+                  ja_JP: Request Headers
+                  pt_BR: Cabeçalhos da Requisição
+                  zh_Hans: 请求头
+                llm_description: HTTP headers in JSON format, typically including
+                  Authorization for Dify API access
+                max: null
+                min: null
+                name: headers
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: '{}'
+                form: llm
+                human_description:
+                  en_US: 'Enter URL query parameters as a JSON object. Example: {"user":
+                    "user-123", "stream": "true"}. These will be appended to the URL
+                    as query string parameters.'
+                  ja_JP: 'Enter URL query parameters as a JSON object. Example: {"user":
+                    "user-123", "stream": "true"}. These will be appended to the URL
+                    as query string parameters.'
+                  pt_BR: 'Digite os parâmetros de consulta da URL como um objeto JSON.
+                    Exemplo: {"user": "user-123", "stream": "true"}. Estes serão anexados
+                    à URL como parâmetros de string de consulta.'
+                  zh_Hans: '以JSON对象格式输入URL查询参数。示例：{"user": "user-123", "stream": "true"}。这些参数会被添加到URL后面作为查询字符串参数。'
+                label:
+                  en_US: Query Parameters
+                  ja_JP: Query Parameters
+                  pt_BR: Parâmetros de Consulta
+                  zh_Hans: 查询参数
+                llm_description: URL query parameters in JSON format for Dify Chatflow
+                  API
+                max: null
+                min: null
+                name: query_params
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: json
+                form: form
+                human_description:
+                  en_US: 'Select the format of your request body. JSON: for Dify Chatflow
+                    API (recommended). Text: for plain text content. Form: for form-encoded
+                    data. XML: for XML documents.'
+                  ja_JP: 'Select the format of your request body. JSON: for Dify Chatflow
+                    API (recommended). Text: for plain text content. Form: for form-encoded
+                    data. XML: for XML documents.'
+                  pt_BR: 'Selecione o formato do corpo da sua solicitação. JSON: para
+                    API Dify Chatflow (recomendado). Text: para conteúdo de texto
+                    simples. Form: para dados codificados em formulário. XML: para
+                    documentos XML.'
+                  zh_Hans: 选择请求体的格式。JSON：用于Dify Chatflow API（推荐）。Text：用于纯文本内容。Form：用于表单编码数据。XML：用于XML文档。
+                label:
+                  en_US: Request Body Type
+                  ja_JP: Request Body Type
+                  pt_BR: Tipo do Corpo da Requisição
+                  zh_Hans: 请求体类型
+                llm_description: Type of request body content for Dify Chatflow API
+                max: null
+                min: null
+                name: body_type
+                options:
+                - icon: ''
+                  label:
+                    en_US: JSON
+                    ja_JP: JSON
+                    pt_BR: JSON
+                    zh_Hans: JSON
+                  value: json
+                - icon: ''
+                  label:
+                    en_US: text
+                    ja_JP: text
+                    pt_BR: text
+                    zh_Hans: text
+                  value: text
+                - icon: ''
+                  label:
+                    en_US: form
+                    ja_JP: form
+                    pt_BR: form
+                    zh_Hans: form
+                  value: form
+                - icon: ''
+                  label:
+                    en_US: xml
+                    ja_JP: xml
+                    pt_BR: xml
+                    zh_Hans: xml
+                  value: xml
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: select
+              - auto_generate: null
+                default: '{"inputs": {}, "query": "你好", "response_mode": "streaming",
+                  "conversation_id": "", "user": "user-123"}'
+                form: llm
+                human_description:
+                  en_US: 'Enter the request body for Dify Chatflow API. JSON example:
+                    {"inputs": {}, "query": "Hello", "response_mode": "streaming",
+                    "conversation_id": "", "user": "user-123"}. Make sure to set response_mode
+                    to "streaming" for SSE support.'
+                  ja_JP: 'Enter the request body for Dify Chatflow API. JSON example:
+                    {"inputs": {}, "query": "Hello", "response_mode": "streaming",
+                    "conversation_id": "", "user": "user-123"}. Make sure to set response_mode
+                    to "streaming" for SSE support.'
+                  pt_BR: 'Digite o corpo da solicitação para a API Dify Chatflow.
+                    Exemplo JSON: {"inputs": {}, "query": "Olá", "response_mode":
+                    "streaming", "conversation_id": "", "user": "user-123"}. Certifique-se
+                    de definir response_mode como "streaming" para suporte SSE.'
+                  zh_Hans: '输入Dify Chatflow API的请求体。JSON示例：{"inputs": {}, "query":
+                    "你好", "response_mode": "streaming", "conversation_id": "", "user":
+                    "user-123"}。确保将response_mode设置为"streaming"以支持SSE。'
+                label:
+                  en_US: Request Body
+                  ja_JP: Request Body
+                  pt_BR: Corpo da Requisição
+                  zh_Hans: 请求体
+                llm_description: Request body content for Dify Chatflow API, typically
+                  JSON with query and streaming mode
+                max: null
+                min: null
+                name: body
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: 300
+                form: form
+                human_description:
+                  en_US: 'Set the connection timeout in seconds. Recommended: 60s
+                    for Dify Chatflow (default), 120s+ for complex workflows. If the
+                    server doesn''t respond within this time, the connection will
+                    fail.'
+                  ja_JP: 'Set the connection timeout in seconds. Recommended: 60s
+                    for Dify Chatflow (default), 120s+ for complex workflows. If the
+                    server doesn''t respond within this time, the connection will
+                    fail.'
+                  pt_BR: 'Defina o tempo limite de conexão em segundos. Recomendado:
+                    60s para Dify Chatflow (padrão), 120s+ para fluxos de trabalho
+                    complexos. Se o servidor não responder dentro deste tempo, a conexão
+                    falhará.'
+                  zh_Hans: 设置连接超时时间（秒）。建议：Dify Chatflow用60秒（默认），复杂工作流用120秒以上。如果服务器在此时间内未响应，连接将失败。
+                label:
+                  en_US: Connection Timeout (seconds)
+                  ja_JP: Connection Timeout (seconds)
+                  pt_BR: Timeout de Conexão (segundos)
+                  zh_Hans: 连接超时时间（秒）
+                llm_description: Connection timeout in seconds for Dify Chatflow API
+                max: null
+                min: null
+                name: timeout
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: 10000
+                form: form
+                human_description:
+                  en_US: 'Limit the number of events to collect. Recommended: 200
+                    for Dify Chatflow (default), 500+ for long conversations. The
+                    connection will close after reaching this limit to prevent memory
+                    overflow.'
+                  ja_JP: 'Limit the number of events to collect. Recommended: 200
+                    for Dify Chatflow (default), 500+ for long conversations. The
+                    connection will close after reaching this limit to prevent memory
+                    overflow.'
+                  pt_BR: 'Limite o número de eventos a coletar. Recomendado: 200 para
+                    Dify Chatflow (padrão), 500+ para conversas longas. A conexão
+                    será fechada após atingir este limite para evitar estouro de memória.'
+                  zh_Hans: 限制收集的事件数量。建议：Dify Chatflow用200个（默认），长对话用500+个。达到此限制后连接会关闭，以防止内存溢出。
+                label:
+                  en_US: Maximum Events
+                  ja_JP: Maximum Events
+                  pt_BR: Máximo de Eventos
+                  zh_Hans: 最大事件数
+                llm_description: Maximum number of events to collect from Dify Chatflow
+                max: null
+                min: null
+                name: max_events
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: 600
+                form: form
+                human_description:
+                  en_US: 'Maximum duration to keep listening for events (in seconds).
+                    Recommended: 600s (10min) for Dify Chatflow (default), 1800s (30min)
+                    for complex workflows. The connection will automatically close
+                    after this time.'
+                  ja_JP: 'Maximum duration to keep listening for events (in seconds).
+                    Recommended: 600s (10min) for Dify Chatflow (default), 1800s (30min)
+                    for complex workflows. The connection will automatically close
+                    after this time.'
+                  pt_BR: 'Duração máxima para manter a escuta de eventos (em segundos).
+                    Recomendado: 600s (10min) para Dify Chatflow (padrão), 1800s (30min)
+                    para fluxos de trabalho complexos. A conexão será fechada automaticamente
+                    após este tempo.'
+                  zh_Hans: 保持监听事件的最大持续时间（秒）。建议：Dify Chatflow用600秒（10分钟，默认），复杂工作流用1800秒（30分钟）。超过此时间连接会自动关闭。
+                label:
+                  en_US: Maximum Duration (seconds)
+                  ja_JP: Maximum Duration (seconds)
+                  pt_BR: Duração Máxima (segundos)
+                  zh_Hans: 最大持续时间（秒）
+                llm_description: Maximum duration to keep the Dify Chatflow connection
+                  alive in seconds
+                max: null
+                min: null
+                name: max_duration
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              settings:
+                body_type:
+                  value:
+                    type: constant
+                    value: json
+                max_duration:
+                  value:
+                    type: constant
+                    value: 600
+                max_events:
+                  value:
+                    type: constant
+                    value: 10000
+                method:
+                  value:
+                    type: constant
+                    value: POST
+                timeout:
+                  value:
+                    type: constant
+                    value: 300
+              tool_description: 专门用于Dify Chatflow的SSE工具，从workflow_finished和message_end事件中提取答案内容。
+              tool_label: Dify Chatflow SSE 请求
+              tool_name: dify_chatflow_sse
+              type: builtin
+        agent_strategy_label: ReAct
+        agent_strategy_name: ReAct
+        agent_strategy_provider_name: langgenius/agent/agent
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1764659953000'
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: {}
+        plugin_unique_identifier: langgenius/agent:0.0.25@3507a9a417ea8d76e5de6b2803953ca891851b6b336fafe1315471782711730f
+        selected: true
+        title: Agent 5
+        tool_node_version: '2'
+        type: agent
+      height: 187
+      id: '1764660302784'
+      parentId: '1764659953000'
+      position:
+        x: 129
+        y: 65
+      positionAbsolute:
+        x: 2354.300103708315
+        y: -223.30930816760736
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        output_type: string
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1764659636281'
+          - text
+        - - '1764659545966'
+          - text
+      height: 133
+      id: '1764661970615'
+      position:
+        x: 2710.183728328119
+        y: 40.48322861067315
+      positionAbsolute:
+        x: 2710.183728328119
+        y: 40.48322861067315
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -559.8733789286239
+      y: 300.11096310012533
+      zoom: 0.6082887025954199
+  rag_pipeline_variables: []
